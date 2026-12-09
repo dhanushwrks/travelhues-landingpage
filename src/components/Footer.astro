@@ -1,0 +1,58 @@
+---
+import { webAppUrl } from "../data/site";
+
+const links = [
+	{ href: "/#how", label: "How it works" },
+	{ href: "/#creators", label: "Creators" },
+	{ href: "/#app", label: "The app" },
+	{ href: "/#faq", label: "FAQ" },
+	{ href: "/#waitlist", label: "Waitlist" },
+];
+---
+
+<footer class="bg-ink text-card">
+	<div class="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+		<div>
+			<a href="/" class="inline-flex items-center gap-3 no-underline" aria-label="TravelHues home">
+				<img
+					src="/brand/travelhues-mark.png"
+					alt=""
+					width="512"
+					height="512"
+					class="size-11"
+				/>
+				<span class="display text-3xl text-card">Travelhues</span>
+			</a>
+			<p class="mt-4 max-w-sm text-sm leading-relaxed text-[#c5d4d8]">
+				AI and travel expertise, together. One place for the plan, the bookings and the
+				companion that stays with you.
+			</p>
+		</div>
+		<nav aria-label="Footer" class="flex flex-col gap-2 text-sm">
+			<p class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[#c5d4d8]">On this page</p>
+			{
+				links.map((link) => (
+					<a href={link.href} class="w-fit text-card no-underline hover:underline">
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+		<div class="text-sm">
+			<p class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[#c5d4d8]">Elsewhere</p>
+			<a href={webAppUrl} class="mt-2 inline-block text-card underline underline-offset-4" rel="noopener noreferrer">
+				Open the web app
+			</a>
+			<p class="mt-4 text-[#c5d4d8]">
+				<span class="chip">Placeholder</span>
+				<span class="mt-2 block">Social profiles are not linked yet.</span>
+			</p>
+		</div>
+	</div>
+	<div class="border-t border-white/10">
+		<div class="wrap flex flex-col gap-2 py-5 text-sm text-[#c5d4d8] sm:flex-row sm:justify-between">
+			<p>© {new Date().getFullYear()} TravelHues</p>
+			<p>App store buttons and the waitlist on this page are placeholders.</p>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,54 @@
+---
+const links = [
+	{ href: "/#how", label: "How it works" },
+	{ href: "/#creators", label: "Creators" },
+	{ href: "/#app", label: "The app" },
+	{ href: "/#faq", label: "FAQ" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-line/80 bg-mist/90 backdrop-blur-md">
+	<div class="wrap flex min-h-[4.5rem] items-center justify-between gap-4">
+		<a href="/" class="shrink-0" aria-label="TravelHues home">
+			<img
+				src="/brand/travelhues-logo-transparent.png"
+				alt="TravelHues"
+				width="614"
+				height="152"
+				class="h-9 w-auto"
+			/>
+		</a>
+
+		<nav class="hidden items-center gap-7 text-[0.95rem] lg:flex" aria-label="Primary">
+			{
+				links.map((link) => (
+					<a href={link.href} class="text-ink no-underline hover:text-sea">
+						{link.label}
+					</a>
+				))
+			}
+			<a href="/#waitlist" class="btn btn-primary !min-h-10 px-4 text-sm">Join the waitlist</a>
+		</nav>
+
+		<details class="menu relative lg:hidden">
+			<summary
+				class="cursor-pointer rounded-full border border-ink px-4 py-2 text-sm font-medium"
+			>
+				Menu
+			</summary>
+			<nav
+				class="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 rounded-3xl border border-line bg-card p-2 shadow-soft"
+				aria-label="Primary"
+			>
+				{
+					links.map((link) => (
+						<a href={link.href} class="block rounded-2xl px-3 py-3 text-ink no-underline hover:bg-mist">
+							{link.label}
+						</a>
+					))
+				}
+				<a href="/#waitlist" class="btn btn-primary mt-1 w-full">Join the waitlist</a>
+			</nav>
+		</details>
+	</div>
+</header>

@@ -1,0 +1,29 @@
+---
+interface Props {
+	active: "explore" | "search" | "hues" | "plans" | "profile";
+}
+
+const { active } = Astro.props;
+
+const items = [
+	{ id: "explore", label: "Explore" },
+	{ id: "search", label: "Search" },
+	{ id: "hues", label: "Hues" },
+	{ id: "plans", label: "Plans" },
+	{ id: "profile", label: "Profile" },
+] as const;
+---
+
+<div class="mx-2 mb-2 flex items-end justify-between rounded-full bg-card px-2 py-2 shadow-soft">
+	{
+		items.map((item) => {
+			const on = item.id === active;
+			return (
+				<div class="flex w-11 flex-col items-center gap-0.5">
+					<span class:list={["size-1.5 rounded-full", on ? "bg-brand" : "bg-transparent"]} />
+					<span class:list={["text-[9px] font-semibold", on ? "text-brand-deep" : "text-muted"]}>{item.label}</span>
+				</div>
+			);
+		})
+	}
+</div>
