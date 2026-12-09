@@ -1,0 +1,44 @@
+---
+import BottomNav from "./BottomNav.astro";
+import PhoneShell from "./PhoneShell.astro";
+
+interface Props {
+	caption?: string;
+}
+
+const { caption } = Astro.props;
+
+const stops = [
+	{ time: "08:40", title: "Bicycle pickup", place: "An Hoi, six minutes from the stay" },
+	{ time: "11:00", title: "Market lunch", place: "The stall the creator flagged" },
+	{ time: "16:30", title: "Lantern streets", place: "Better after four, when the heat drops" },
+];
+---
+
+<PhoneShell caption={caption}>
+	<div class="flex min-h-0 flex-1 flex-col px-3.5">
+		<p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">My plans</p>
+		<h3 class="display mt-1 text-[1.65rem] text-ink">Hoi An</h3>
+		<p class="text-xs text-muted">By bicycle · 5 days · sample</p>
+		<div class="mt-3 rounded-2xl bg-card p-3 shadow-soft">
+			<p class="text-[11px] font-semibold text-sea">Day 2 · Old town</p>
+			<ol class="mt-2 space-y-2.5">
+				{
+					stops.map((stop) => (
+						<li class="grid grid-cols-[2.6rem_1fr] gap-2">
+							<span class="font-mono text-[10px] text-muted">{stop.time}</span>
+							<span>
+								<span class="block text-[13px] font-medium leading-tight">{stop.title}</span>
+								<span class="block text-[11px] leading-snug text-muted">{stop.place}</span>
+							</span>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+		<p class="mt-3 rounded-2xl bg-blush px-3 py-2 text-[11px] leading-snug text-ink">
+			Companion note · the rental opens at 8. Drop bags first.
+		</p>
+	</div>
+	<BottomNav active="plans" />
+</PhoneShell>
