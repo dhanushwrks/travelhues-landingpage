@@ -61,6 +61,12 @@ Colours come from the TravelHues mobile app (`dhanushwrks/travelhues-mapp`, `lib
 
 No substitute was needed. In CSS the family names are `BricolageGrotesque`, `Geist` and `GeistMono` so the production minifier cannot drop the quotes a multi-word name requires.
 
+## Motion
+
+Illustrations are inline SVG in mist (`#D5E3E6`), ink (`#12232A`) and red (`#E12E2F`): a hero route with a globe, dotted flight path, plane, pins, ticket and passport; an icon on each pillar; wave lines between sections; and small cloud, compass and suitcase motifs.
+
+GSAP, ScrollTrigger and MotionPathPlugin load only in the homepage client script. The headline staggers in, the route draws and the plane follows it, sections and cards reveal on scroll, the how-it-works steps and their line follow the scroll, motifs parallax, and the desk count runs from zero to four. Motion uses transform and opacity. `prefers-reduced-motion: reduce` skips the animations and leaves everything in place.
+
 ## Placeholders
 
 These are marked on the page and are not wired up:

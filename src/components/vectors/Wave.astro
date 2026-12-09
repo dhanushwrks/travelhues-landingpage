@@ -1,0 +1,30 @@
+---
+interface Props {
+	edge: "line" | "into-ink" | "out-of-ink";
+}
+
+const { edge } = Astro.props;
+---
+
+{
+	edge === "line" && (
+		<svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="block h-8 w-full md:h-12" fill="none" aria-hidden="true">
+			<path d="M0 18c160 16 280-16 440 0s280 16 440 0 280-16 560 0" stroke="#12232A" stroke-width="1.6" opacity="0.28" />
+			<path d="M0 30c180 14 300-14 460 0s300 14 460 0 280-14 520 0" stroke="#E12E2F" stroke-width="1.8" />
+		</svg>
+	)
+}
+{
+	edge === "into-ink" && (
+		<svg viewBox="0 0 1440 64" preserveAspectRatio="none" class="block h-10 w-full md:h-16" aria-hidden="true">
+			<path fill="#12232A" d="M0 32c180-28 340 24 540 8 220-18 360-36 540-10 120 16 240 8 360 0v34H0Z" />
+		</svg>
+	)
+}
+{
+	edge === "out-of-ink" && (
+		<svg viewBox="0 0 1440 64" preserveAspectRatio="none" class="block h-10 w-full bg-ink md:h-16" aria-hidden="true">
+			<path fill="#D5E3E6" d="M0 28c200 26 380-22 560 0s360 26 560 4 220-18 320-6v38H0Z" />
+		</svg>
+	)
+}

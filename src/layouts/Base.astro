@@ -43,6 +43,12 @@ const json = payload.length
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 		{json && <script type="application/ld+json" set:html={json} />}
+		<script is:inline>
+			document.documentElement.classList.toggle(
+				"motion",
+				!window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+			);
+		</script>
 	</head>
 	<body>
 		<a

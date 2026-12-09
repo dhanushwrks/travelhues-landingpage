@@ -10,6 +10,7 @@ export const webAppUrl = 'https://travelhues.vercel.app';
 export const pillars = [
 	{
 		index: '01',
+		icon: 'expert',
 		title: 'AI, with someone who has been there',
 		body: 'The companion drafts fast. Travel creators who know the street correct it. You leave with a plan that is quick and true.',
 		tint: 'bg-blush',
@@ -17,6 +18,7 @@ export const pillars = [
 	},
 	{
 		index: '02',
+		icon: 'cocreate',
 		title: 'Co-create the plan with a creator.',
 		body: 'Shape the days with the AI and with a travel content creator. Keep what you love, change a morning, watch the route settle.',
 		tint: 'bg-tide',
@@ -24,6 +26,7 @@ export const pillars = [
 	},
 	{
 		index: '03',
+		icon: 'desk',
 		title: 'Itinerary, tickets, visa and forex',
 		body: 'The practical pieces live on the same trip. Nothing important is left in a screenshot, a chat, or a second app.',
 		tint: 'bg-sand',
@@ -31,6 +34,7 @@ export const pillars = [
 	},
 	{
 		index: '04',
+		icon: 'companion',
 		title: 'A companion for the hours you are away',
 		body: 'On the ground, ask what is next. It already knows the plan, the bookings and the shape of the day.',
 		tint: 'bg-lilac',
