@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { address, business, db, email, site } from './config.mjs';
+import { scene } from './scene.mjs';
 import { complaints, privacy, terms, updated } from './legal.mjs';
 
 const list = (...items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
@@ -31,7 +32,7 @@ const waves = (w, h, count, colour) => {
 const days = [['Sat 6', 'Flight', 0, 1], ['Sat 6', 'Stay, 2 nights', 0, 2], ['Mon 8', 'Ferry', 2, 1], ['Mon 8', 'Stay, 1 night', 2, 1], ['Tue 9', 'Boat trip', 3, 1]];
 const calendar = `<svg class="art" viewBox="0 0 360 330" role="img" aria-label="Bookings placed on the days of a trip" font-family="Geist, sans-serif" font-size="15">${['Sat 6', 'Sun 7', 'Mon 8', 'Tue 9'].map((d, i) => `<text x="${i * 90 + 6}" y="18" fill="#4d4c47">${d}</text><path d="M${i * 90 + 1} 32V326" stroke="#c0b9aa"/>`).join('')}${days.map(([, name, day, span], i) => { const wide = Math.max(span * 90 - 8, name.length * 7 + 22); const x = Math.min(day * 90 + 4, 358 - wide); return `<rect x="${x}" y="${44 + i * 56}" width="${wide}" height="44" rx="14" fill="${i === 4 ? '#c8321f' : i % 2 ? '#191b18' : '#fff'}"/><text x="${x + 13}" y="${71 + i * 56}" fill="${i === 4 || i % 2 ? '#fff' : '#121212'}">${name}</text>`; }).join('')}</svg>`;
 
-const home = `<div class="hero">${waves(1440, 760, 30, '#d6d1c7')}<div class="in"><div class="say"><p class="tag">In testing now</p><h1>Your whole trip, planned in one place.</h1><p>Travelhues builds a day-by-day plan, keeps every booking with it, and tells you what to sort out before you fly. Made for people travelling from India, starting with Thailand.</p><div id="join">${join('email-top')}</div></div>${phone('overview', 'A Thailand trip in the Travelhues app: Bangkok, Krabi and Phi Phi, with what is booked and what is left', 1035)}</div></div>
+const home = `<div class="hero">${waves(1440, 760, 30, '#d6d1c7')}<div class="in"><div class="say"><p class="tag">In testing now</p><h1>Your whole trip, planned in one place.</h1><p>Travelhues builds a day-by-day plan, keeps every booking with it, and tells you what to sort out before you fly. Made for people travelling from India, starting with Thailand.</p><div id="join">${join('email-top')}</div></div>${scene}</div></div>
 <section class="band"><div class="in"><p class="lead">A trip usually lives in ten tabs, three chats and a folder of tickets. Travelhues puts the plan, the bookings and the paperwork on the day you need them.</p></div></section>
 <section id="how" class="band"><div class="in"><p class="tag gap">How it works</p><h2>From an idea to the airport.</h2><ol class="steps">
 <li><h3>Tell us the trip</h3><p>Where, when and who is coming. Not sure of the dates? Give us a month.</p></li>

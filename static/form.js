@@ -41,3 +41,9 @@ for (const form of document.querySelectorAll('form[data-kind]')) {
     button.textContent = label;
   });
 }
+
+const still = document.querySelector('.still');
+still?.addEventListener('click', () => {
+  const paused = still.parentElement.classList.toggle('paused');
+  still.setAttribute('aria-pressed', paused);
+});
