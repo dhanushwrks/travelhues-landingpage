@@ -75,3 +75,4 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-betwe
 .top .btn{flex:none;white-space:nowrap}
 @media(max-width:900px){.top nav a:nth-child(4){display:none}}
 @media(max-width:760px){.look{margin-top:6px;font-size:16px}.look a{width:100%;justify-content:center;min-height:52px}}
+#trips .also{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
