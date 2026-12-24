@@ -95,8 +95,8 @@ const pages = [
     part('Send a message', `<form ${attrs('contact')}><div><label for="c-name">Name</label><input id="c-name" name="name" required maxlength="80" autocomplete="name"></div><div><label for="c-email">Email</label><input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email"></div><div><label for="c-text">Message</label><textarea id="c-text" name="message" required maxlength="2000" rows="6"></textarea></div>${trap}<p class="small">We use your details only to answer you. <a href="/privacy">Privacy policy</a></p><button class="btn">Send message</button><p role="status"></p></form>`),
     part(...complaints),
     business ? part('Business', [business, address].filter(Boolean).join('<br>')) : ''),
-  read('/privacy', 'Privacy policy', `What Travelhues keeps about you, why, who else sees it and what you can do about it. In force from ${updated}.`, ...privacy.map((p) => part(...p))),
-  read('/terms', 'Terms and conditions', `The rules for using Travelhues, on the web and in the app. In force from ${updated}.`, ...terms.map((p) => part(...p))),
+  read('/privacy', 'Privacy policy', `What Travelhues keeps about you, why, who else sees it and what you can do about it. In force from ${updated.privacy}.`, ...privacy.map((p) => part(...p))),
+  read('/terms', 'Terms and conditions', `The rules for using Travelhues, on the web and in the app. In force from ${updated.terms}.`, ...terms.map((p) => part(...p))),
 ];
 
 rmSync('public', { recursive: true, force: true });
