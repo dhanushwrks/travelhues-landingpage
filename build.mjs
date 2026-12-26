@@ -53,6 +53,9 @@ const places = [
   ['kerala', 'Kerala', 'Fort Kochi, the tea hills of Munnar and a houseboat in Alleppey.'],
 ];
 
+/** Two lines that rise together: ours follows theirs. */
+const rising = `<svg viewBox="0 0 420 260" class="rising" fill="none" aria-hidden="true"><path d="M8 236C120 226 214 196 284 128S378 48 396 40" /><path d="M8 252C130 246 226 222 298 158S386 88 404 80" /><circle cx="396" cy="40" r="9"/><circle cx="404" cy="80" r="9"/><text x="374" y="38" text-anchor="end">You</text><text x="420" y="166" text-anchor="end">Travelhues</text></svg>`;
+
 const home = `<div class="hero">${waves(1440, 760, 30, '#d6d1c7')}<div class="in"><div class="say"><p class="tag">In testing now</p><h1>Your whole trip, planned in one place.</h1><p>Travelhues builds a day-by-day plan, keeps every booking with it, and tells you what to sort out before you fly. Made for people travelling from India, starting with Thailand.</p><div id="join">${join('email-top')}</div><p class="look">Want to look around first? <a href="${app}">Explore trips</a></p></div>${scene}</div></div>
 <section class="band"><div class="in"><p class="lead">A trip usually lives in ten tabs, three chats and a folder of tickets. Travelhues puts the plan, the bookings and the paperwork on the day you need them.</p></div></section>
 <section id="how" class="band"><div class="in"><p class="tag gap">How it works</p><h2>From an idea to the airport.</h2><ol class="steps">
@@ -71,8 +74,12 @@ const home = `<div class="hero">${waves(1440, 760, 30, '#d6d1c7')}<div class="in
 <section id="trips" class="band"><div class="in"><p class="tag gap">Read before you plan</p><h2>Day-by-day trips, with maps.</h2><div class="also">
 ${places.map(([slug, name, text]) => `<div><h3><a href="${app}/places/${slug}">${name} itineraries</a></h3><p>${text}</p></div>`).join('')}<div><h3><a href="${app}/itineraries">All itineraries</a></h3><p>Every trip in one list, from four days to eight.</p></div></div></div></section>
 <section class="band next"><div class="in"><p class="tag gap">What comes next</p><p class="lead">Turn the reels you saved into places on your map. Start from trips that travel creators really made. And more countries after Thailand.</p></div></section>
+<section id="creators" class="grow"><div class="in"><div><p class="tag">For travel creators and partners</p><h2>We grow as you grow.</h2><p>When you do well, we do well. That is how we work with everyone who joins us.</p></div>${rising}<ul>
+<li><h3>Free to join</h3><p>Setting up your page costs nothing.</p></li>
+<li><h3>No sale, nothing to pay</h3><p>We keep a share only when a traveller buys from you. You see what you keep before you go live.</p></li>
+<li><h3>Your links stay yours</h3><p>What a creator’s own affiliate links earn is all theirs.</p></li></ul><p class="go"><a class="btn" href="${app}/partners">For travel creators</a><a class="btn line" href="/partners">For travel brands</a></p></div></section>
 <section id="questions" class="band"><div class="in"><p class="tag gap">Questions</p><h2>Good to know.</h2><div class="faq">${questions}</div></div></section>
-<section class="end">${waves(1440, 620, 26, '#34372f')}<div class="in"><div><p class="tag">Waitlist</p><h2>Help us test it.</h2><p>Travelhues is an Android app and website in testing. It is not in the app stores yet. Join the waitlist and we will invite people in small groups.</p></div><div>${join('email-end')}<p class="small">Travel brand? See <a href="/partners">for partners</a>. Creator? <a href="/contact">Write to us</a>.</p></div></div></section>`;
+<section class="end">${waves(1440, 620, 26, '#34372f')}<div class="in"><div><p class="tag">Waitlist</p><h2>Help us test it.</h2><p>Travelhues is an Android app and website in testing. It is not in the app stores yet. Join the waitlist and we will invite people in small groups.</p></div><div>${join('email-end')}<p class="small">Travel brand? See <a href="/partners">for partners</a>. Creator? See <a href="${app}/partners">your own page</a>.</p></div></div></section>`;
 
 const pages = [
   ['/', page('/', 'Travelhues: trip planner for travellers from India', 'Plan a trip abroad day by day, keep every booking in it, and know the entry rules before you fly. In testing: join the waitlist.', home,
@@ -89,6 +96,7 @@ const pages = [
     part('Who uses it', 'People travelling from India as couples, families and groups of friends, starting with trips to Thailand. The app and website are in testing, with a waitlist open.'),
     part('Where you would appear', list('Next to the day or the part of the trip that is still open: flights, stays, activities, or what to arrange before flying.', 'With the place and dates filled in where your site allows it, so the traveller lands on the right page.')),
     part('How we treat your brand', list('Your site opens only when a traveller taps. No pop-ups and no automatic redirects.', 'Links that can earn us money are marked.', 'We do not copy your prices or reviews, or invent any.', 'We do not run search ads on your name.')),
+    part('We grow as you grow', 'We are paid when a traveller books with you through our link, by the terms of your programme. If you do not get the booking, we do not earn. So it is our job to send you people who are ready to go.'),
     part('Talk to us', `Send your programme details or questions to <a href="mailto:${email}">${email}</a>.`)),
   read('/contact', 'Contact', 'Questions, partnerships, corrections and privacy requests all come to the same place.',
     email ? part('Email', `<p><a href="mailto:${email}">${email}</a></p>`) : '',
